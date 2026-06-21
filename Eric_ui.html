@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для моєї коханої</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffe5ec 0%, #ffc2d1 50%, #ffb3c6 100%);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            overflow: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .card {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(251, 111, 146, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            max-width: 85%;
+            width: 310px;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        /* Контейнер для фото та круглого тексту */
+        .photo-container {
+            position: relative;
+            width: 260px;
+            height: 260px;
+            margin: 0 auto 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Круглий текст навколо фото */
+        .circular-text {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            animation: rotateText 20s linear infinite; /* Текст буде повільно обертатися */
+        }
+
+        .circular-text text {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            font-size: 15.5px;
+            font-weight: bold;
+            fill: #ff477e;
+            letter-spacing: 2px;
+        }
+
+        /* Саме фото всередині кола */
+        .photo-wrapper {
+            width: 190px;
+            height: 190px;
+            overflow: hidden;
+            border-radius: 50%;
+            box-shadow: 0 8px 20px rgba(251, 111, 146, 0.4);
+            border: 4px solid #fff;
+            position: absolute;
+            z-index: 2;
+        }
+
+        .photo-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.3s ease;
+        }
+
+        h1 {
+            color: #ff477e;
+            font-size: 1.7rem;
+            margin: 10px 0 8px 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+
+        p {
+            color: #ff758f;
+            font-size: 1.05rem;
+            margin: 0 0 22px 0;
+            font-style: italic;
+        }
+
+        .btn-next {
+            background-color: #ff477e;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 71, 126, 0.3);
+            transition: transform 0.1s ease;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .btn-next:active {
+            transform: scale(0.96);
+            background-color: #ff1f60;
+        }
+
+        .hearts-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff477e;
+            font-size: 20px;
+            opacity: 0;
+            will-change: transform, bottom;
+            animation: floatUp 6s infinite linear;
+        }
+
+        .heart:nth-child(1) { left: 10%; font-size: 18px; animation-delay: 0s; animation-duration: 5s; }
+        .heart:nth-child(2) { left: 25%; font-size: 26px; animation-delay: 1.5s; animation-duration: 7s; }
+        .heart:nth-child(3) { left: 40%; font-size: 16px; animation-delay: 0.5s; animation-duration: 6s; }
+        .heart:nth-child(4) { left: 60%; font-size: 30px; animation-delay: 2s; animation-duration: 8s; }
+        .heart:nth-child(5) { left: 75%; font-size: 20px; animation-delay: 1s; animation-duration: 5.5s; }
+        .heart:nth-child(6) { left: 85%; font-size: 24px; animation-delay: 3s; animation-duration: 6.5s; }
+        .heart:nth-child(7) { left: 15%; font-size: 22px; animation-delay: 4s; animation-duration: 7.5s; }
+        .heart:nth-child(8) { left: 50%; font-size: 28px; animation-delay: 4.5s; animation-duration: 6s; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes floatUp {
+            0% {
+                bottom: -30px;
+                opacity: 0;
+                transform: translateX(0) scale(0.8);
+            }
+            15% {
+                opacity: 0.6;
+            }
+            85% {
+                opacity: 0.6;
+            }
+            100% {
+                bottom: 105vh;
+                opacity: 0;
+                transform: translateX(30px) scale(1.1) rotate(35deg);
+            }
+        }
+
+        /* Анімація плавного обертання тексту */
+        @keyframes rotateText {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hearts-bg">
+         <div class="heart">♥</div>
+        <div class="heart">Красива </div>
+         <div class="heart">♥</div>
+           <div class="heart">♥</div>
+        <div class="heart">Добра</div>
+       
+        <div class="heart">Вічлива</div>
+ 
+        <div class="heart">♥</div>
+    </div>
+
+    <div class="card">
+        <div class="photo-container">
+            <svg class="circular-text" viewBox="0 0 300 300">
+                <defs>
+                    <path id="text-path" d="M 150, 150 m -115, 0 a 115,115 0 1,1 230,0 a 115,115 0 1,1 -230,0"></path>
+                </defs>
+                <text>
+                    <textPath xlink:href="#text-path" startOffset="0%">
+                        Вітаю з двома місяцями відносин! 💕 Вітаю з двома місяцями відносин! 💕
+                    </textPath>
+                </text>
+            </svg>
+
+            <div class="photo-wrapper">
+                <img id="love-photo" src="photo1.jpg" alt="Ми разом">
+            </div>
+        </div>
+
+        <h1>Я тебе кохаю!</h1>
+        <p>Ти — найкраща дівчина у світі ✨</p>
+        <button class="btn-next" onclick="nextPhoto()">Наступне фото ✨</button>
+    </div>
+
+    <script>
+        const photos = [
+            'photo1.jpg',
+            'photo2.jpg',
+            'photo3.jpg',
+            'photo4.jpg',
+            'photo5.jpg'
+        ];
+        
+        let currentIndex = 0;
+        const photoElem = document.getElementById('love-photo');
+
+        function nextPhoto() {
+            currentIndex = (currentIndex + 1) % photos.length;
+            photoElem.style.opacity = 0;
+            
+            setTimeout(() => {
+                photoElem.src = photos[currentIndex];
+                photoElem.style.opacity = 1;
+            }, 300);
+        }
+    </script>
+
+</body>
+</html>
